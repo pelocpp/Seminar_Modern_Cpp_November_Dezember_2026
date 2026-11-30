@@ -17,8 +17,14 @@ import std;
 
 #pragma message(MessageText)
 
+extern void main_seminar_stl_intro();
+extern void main_seminar_templates();
+
 int main()
 {
+    main_seminar_templates();
+    return 0;
+
     std::println(MessageText);
 
     // main entry points code snippets

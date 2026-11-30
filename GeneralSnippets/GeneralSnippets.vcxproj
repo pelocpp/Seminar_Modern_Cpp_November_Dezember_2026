@@ -147,6 +147,8 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="01_Topic_STL.cpp" />
+    <ClCompile Include="02_Templates.cpp" />
     <ClCompile Include="Accumulate\Accumulate.cpp" />
     <ClCompile Include="Accumulate\Module_Accumulate.ixx" />
     <ClCompile Include="Algorithms\Algorithms.cpp" />
