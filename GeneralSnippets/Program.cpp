@@ -19,10 +19,20 @@ import std;
 
 extern void main_seminar_stl_intro();
 extern void main_seminar_templates();
+extern void main_references_pointer();
+
+
+
+// Definition einer globalen Variablen
+int globaleVariable = 123;    // auf der obersten Ebene
+
+int globaleVariableZWEI = 456;
 
 int main()
 {
-    main_seminar_templates();
+    // std::println("globaleVariable: {}", globaleVariable);
+
+    main_references_pointer();
     return 0;
 
     std::println(MessageText);
@@ -39,7 +49,7 @@ int main()
         //main_array();
         //main_array_decay();
         //main_attributes();
-        //main_auto();
+        // main_auto();
         //main_back_inserter();
         //main_bind();
         //main_brace_initialization();

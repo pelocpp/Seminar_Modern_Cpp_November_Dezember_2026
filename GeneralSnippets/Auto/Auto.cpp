@@ -10,7 +10,41 @@ namespace {
 
     // ----------------------------------------------------------------------
 
-    void auto_01() {
+    void auto_01() { 
+
+        // Python
+
+        // n = None
+
+        //n = 123
+        //n = "ABC"
+
+        // Python: Alle Variablen - wie n - sind Referenzen:
+        // Dtsch: etwas referenzieren, auf etwas verweisen, auf etwas hinzeigen ==> auf etwas zeigen
+        // wie ein Inhaltsverzeichnis eines Buches
+
+        int n = 123;
+
+        auto x = & n;         // C-Stilistik
+
+        int y = 456;
+
+        auto value = 123;   // eine einzelne Variable: Hier spielt short keine Rolle
+
+        auto l1 = sizeof(int);
+        l1 = sizeof(short);
+        l1 = sizeof(long);
+        l1 = sizeof(long long);
+        l1 = sizeof(float);
+        l1 = sizeof(double);
+
+        int feld1[1000]{};
+        short feld2[1000]{};
+        long long feld3[1000]{};
+
+        l1 = sizeof(feld1);
+        l1 = sizeof(feld2);
+        l1 = sizeof(feld3);
 
         // type deduction / type inference
 
@@ -35,7 +69,7 @@ namespace {
     }
 
     // ---------------------------------------------------------------------
-
+    // Dictionary im Stile von Python
     std::map<int, std::string> getFunction() {
 
         return {};
@@ -43,26 +77,25 @@ namespace {
 
     void auto_02() {
 
-        auto n{ 123 };                   // n is type of int
+        auto n = 123;                   // n is type of int
 
-        auto result{ getFunction() };    // result is type of ...
+        auto result = getFunction();    // result is type of ...
 
-        std::map<int, std::string> result2 {
-            getFunction()
-        };
+        std::map<int, std::string> result2 = getFunction();
     }
 
     // ---------------------------------------------------------------------
 
     void auto_03() {
-
+        // Dictionary im Stile von Python
         std::unordered_map<int, std::string> anotherMap{ { 1, "Hello"  } };
 
-        std::unordered_map<int, std::string>::iterator it = anotherMap.begin();
+        std::unordered_map<int, std::string>::iterator pos = anotherMap.begin();
 
-        // std::pair<int, std::string>& entry1 = *it;  // Why this line DOES NOT compile ???
+        // Wert hinter der ersten Position 'pos'
+        //std::pair<int, std::string>& entry1 = *pos;  // Why this line DOES NOT compile ???
 
-        auto& entry2 = *it;
+        auto& entry2 = *pos;
     }
 
     // ---------------------------------------------------------------------

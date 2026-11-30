@@ -60,16 +60,23 @@ T maximum(T a, T b) {
 
 // Nested Templates: Erstes Beispiel
 
-template<typename T>
+template<int CapacitySize>
 class Container
 {
+private:
+    int m_capacity = CapacitySize;
+
 public:
-    template<typename U>
+    // innere Klassen - kommen vor -  nicht soooooooooooooooooo häufig
+    template<typename U, int Size>
     class Nested
     {
     public:
+        U data[Size];
+
         void print() const {
-            std::println("Outer type: {}", sizeof(T));
+            std::println("Capacity Size: {}", CapacitySize);
+            std::println("Inner Array Size: {}", Size);
             std::println("Inner type: {}", sizeof(U));
         }
     };
@@ -77,7 +84,7 @@ public:
 
 void main_seminar_templates_nested_01()
 {
-    Container<int>::Nested<double> obj;
+    Container<100>::Nested<double, 50> obj;
     obj.print();
 }
 
@@ -89,7 +96,20 @@ template<typename T>
 class Matrix
 {
 public:
+    // nested class -  hier: Länge und Breite der Matrix
     template<std::size_t TRows, std::size_t TCols>
+    class Data
+    {
+    public:
+        T data[TRows][TCols];
+    };
+};
+
+template<typename T, std::size_t TRows, std::size_t TCols>
+class MatrixZwei
+{
+public:
+    // nested class -  hier: Länge und Breite der Matrix
     class Data
     {
     public:
@@ -100,6 +120,9 @@ public:
 void main_seminar_templates_nested_02()
 {
     Matrix<float>::Data<3, 4> data{};
+
+    // Okay, eigentlich gehören 3 und 4 eine Ebene tiefer rein ...........
+    MatrixZwei<float, 3, 4>::Data data2{};
 }
 
 // ===============================================================

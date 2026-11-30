@@ -152,7 +152,7 @@ void main_seminar_stl_intro_06()
 {
     Printer myPrinter("-------> ");
 
-    myPrinter.printMe(123);
+    myPrinter.printMe(123);   // 123 ==> Stack
     // oder
     // myPrinter(456);
     // oder
@@ -189,14 +189,51 @@ void main_seminar_stl_intro_05()
     std::println("Done.");
 }
 
+void printElement2(int value) {
+    std::println("Wert: {}", value);
+}
+
+void main_seminar_stl_intro_10()
+{
+    std::vector<int> numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+
+    std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        [] (int value) {
+            std::println("Wert: {}", value); 
+        }
+    );
+
+    std::println("Done.");
+}
+
+// 1. Alternative: mit return
+std::vector<int> main_seminar_stl_intro_10_die_zweite()
+{
+    std::vector<int> numbers = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
+     // .........
+
+    return numbers;   // lokale Variable // lokales Objekt wird zum Aufrufer kopiert
+}
+
+// 2. Alternative:  Objekt-Orientierten Programmieren
+
+
+
+// Deklaration des Vertrauens // wird nicht überprüft 
+extern int globaleVariableZWEI; 
 
 void main_seminar_stl_intro()
 {
+    std::println("in Unterprogramm main_seminar_stl_intro: globaleVariable: {}", globaleVariableZWEI);
+
     //main_seminar_stl_intro_01();
     //main_seminar_stl_intro_02();
     //main_seminar_stl_intro_03();
     //main_seminar_stl_intro_04();
-    main_seminar_stl_intro_05();
+  //  main_seminar_stl_intro_05();
   //  main_seminar_stl_intro_06();
+    main_seminar_stl_intro_10();
 
 }

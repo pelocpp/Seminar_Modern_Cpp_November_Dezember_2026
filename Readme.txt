@@ -30,13 +30,15 @@ https://github.com/pelocpp
 
 ToDo:
 
-== Spaceship Operator
+== Spaceship Operator:  Mittwoch
 
-== Scope Exit // Offiziell in C++ 23
+== Scope Exit // Offiziell in C++ 23:  Mittwoch
 
-== Smart Pointer // Function Pointer
+== Smart Pointer // Function Pointer: Dienstag
 
-== Templates: Selber Templates // Nested Templates
+== Templates: Selber Templates // Nested Templates 
+
+   Geschachtelte Template-Klasse // Template-Funktion
 
 == Concepts / Constraints
 
@@ -46,7 +48,15 @@ ToDo:
 
 Plus
 
-== Referenz-Operator: &  (const)
+Für Dienstag Morgen:
+
+== Referenz-Operator: &
+
+== Wozu Referenzen: Parameter-Übergabe (incl. const)
+
+== Wir arbeiten new und delete ( alle 4 Beispiel )
+
+== Smart Pointer 
 
 
 ============================================
@@ -190,7 +200,6 @@ Was bringt mir das ???
 
    Zusammengehörige Funktionen werden einer Klasse zugeordnet.
 
-
 ==========================================================
 
 C++ hatte historische keine Templates
@@ -201,7 +210,135 @@ Alexander Stepanov:  Generische Programmierung == Templates
 
            Bibliothek:  C++ Library  // Standard Templates Library // STL
 
-
-12:40   ===>  13:40  
+==========================================================
 
 Lambdas & auto 
+
+Ziel / Wunsch:
+
+    std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        XXX  <===   Inplace // hier vor Ort  // Kompakt // muss den Parameter nicht suchen
+    );
+
+	Java,  JavaScript: Kennen kompakte Inplace-Methode
+
+
+	SYNTAX:
+
+	std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        [] (int value) { std::println("Wert: {}", value); }
+    );
+
+
+// ==========================================================
+
+Zwischenfrage:
+
+Wo liegen Daten / Variablen in C++ ?
+
+A) Es gibt GLOBALE Variablen  (einmal definieren, woanders durch 'extern' bekannt machen)
+
+B) Es gibt LOKALE Variablen:
+
+   Die stehen zwischen { und } Klammern: Im Normalfall: Die Variablen in einer Methode / Funktion.
+
+C) Dynamisch allokierte Variablen
+
+C++:
+
+Mit direktem / impliziten Aufruf von new / delete.
+
+Umständlich ?!?!?!??!
+
+Hmmm: Wir haben den Speicher zu 100% unter Kontrolle.
+
+=====> Embedded Programming erwünscht 
+
+
+int* ptr = new int [100];  // 100 int-Variablen / auf dem Heap
+
+void function()
+{
+    int* ptr = new int [100];  // 100 int-Variablen / auf dem Heap
+
+	// ................
+
+	delete[] ptr;
+}
+
+Achtung:
+
+Warum gibt es in Java oder Python kein delete ???? 
+
+Automatische Speicherverwaltung // Garbage Collector: Tool hinter den Kulissen.
+
+Whyyyyyyyyyyyyyyyyyyyyyyyyy wollen wir new / delete verwenden ???
+
+Grund: Der Stack ist NICHT für große Datenmengen ausgelegt !!!
+
+Weil das der Heap ist.
+
+Der Stack z.B. für das Weiterreichen von Parametern konzipiert.
+
+==========================================
+
+auto zu Ende
+
+Was ist ein Lambda in Wirklichkeit ???
+
+
+==========================================
+
+Das Symbol &
+
+
+==========================================
+
+0x000000776892f474
+
+0x000000776892F474  7b 00 00 00 cc cc cc cc  {...ÌÌÌÌ        7b == 123    //  sizeof (int) = 4 Bytes // n 
+0x000000776892F47C  cc cc cc cc cc cc cc cc  ÌÌÌÌÌÌÌÌ
+0x000000776892F484  cc cc cc cc cc cc cc cc  ÌÌÌÌÌÌÌÌ
+0x000000776892F48C  cc cc cc cc cc cc cc cc  ÌÌÌÌÌÌÌÌ                                           0x 00 00 00 77 68 92 F4 74
+0x000000776892F494  cc cc cc cc 74 f4 92 68  ÌÌÌÌtô’h        74 f4 92 68 77 00 00 00 ==> umdrehen: 00 00 00 77 68 92 f4 74
+0x000000776892F49C  77 00 00 00 cc cc cc cc  w...ÌÌÌÌ
+0x000000776892F4A4  cc cc cc cc cc cc cc cc  ÌÌÌÌÌÌÌÌ
+0x000000776892F4AC  cc cc cc cc cc cc cc cc  ÌÌÌÌÌÌÌÌ
+0x000000776892F4B4  cc cc cc cc 00 75 62 65  ÌÌÌÌ.ube
+0x000000776892F4BC  72 74 00 00 00 00 00 00  rt......
+0x000000776892F4C4  00 00 00 00 00 00 00 00  ........
+0x000000776892F4CC  00 00 00 00 0f 00 00 00  ........
+
+Oder
+                    d2 04 00 00                          04d2 == 
+
+					0x000000776892F474   7b
+					0x000000776892F475   0
+					0x000000776892F476   0
+					0x000000776892F477   0
+
+	Ausdrucksweise:
+
+	Adresse einer Variablen: zB 0x000000776892F474              --ähnlich zu einer ganzen Zahl: 
+
+	In Wirklichkeit werden aber 4 Adressen für eine int-Variable benötigt / reserviert.
+
+
+	Was sind das für komische 20 cc Werte zwischen 'n' und 'ptr':   Shadow-Bytes #
+
+	Diese werden zu bestimmten Zeitpunkten von einem Unterporgramm _RTC_CheckStackVars kontrolliert.
+
+	Wann: Beim Verlassen eines Unterprogramms.
+
+
+	Beispiel:
+
+	Adresse 0x000000776892f474:
+
+	Was tut der ++ Operator auf dieser Adresse?
+
+	Danach: 0x000000776892f478:   RICHTIG  / Falsch: 75 - weil 1 int 
