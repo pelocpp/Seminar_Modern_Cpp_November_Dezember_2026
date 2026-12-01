@@ -185,6 +185,11 @@ void main_seminar_stl_intro_05()
         myPrinter
     );
 
+    std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        Printer()                  // hier wird ein Objekt von Printer ohne Name angelegt.
+    );
 
     std::println("Done.");
 }
@@ -219,6 +224,27 @@ std::vector<int> main_seminar_stl_intro_10_die_zweite()
 
 // 2. Alternative:  Objekt-Orientierten Programmieren
 
+void main_seminar_stl_intro_20()
+{
+    std::string header("====> ");   // lokale Variable von dem Unterprogramm 'main_seminar_stl_intro_20'
+
+    std::vector<int> numbers = { 1, 2, 3, 4, 5 };
+
+    // A) Als kopie:      Mit = in den []
+    // B) Via Referenz:   Mit & in den []
+
+    std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        [&](int value) {
+            std::println("Wert: {} {}", header, value);
+        }
+    );
+
+    std::println("Done.");
+}
+
+
 
 
 // Deklaration des Vertrauens // wird nicht überprüft 
@@ -234,6 +260,7 @@ void main_seminar_stl_intro()
     //main_seminar_stl_intro_04();
   //  main_seminar_stl_intro_05();
   //  main_seminar_stl_intro_06();
-    main_seminar_stl_intro_10();
+   // main_seminar_stl_intro_10();
+    main_seminar_stl_intro_20();
 
 }

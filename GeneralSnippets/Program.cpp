@@ -33,7 +33,7 @@ int main()
 {
     // std::println("globaleVariable: {}", globaleVariable);
 
-    main_dynamic_memory();
+    main_seminar_stl_intro();
     return 0;
 
     std::println(MessageText);

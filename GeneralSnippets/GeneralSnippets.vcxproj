@@ -541,6 +541,9 @@
     <Image Include="..\02_Refernzen_in_Python.png" />
     <Image Include="..\03_Stack_and_Heap.png" />
     <Image Include="..\04_Adressen.png" />
+    <Image Include="..\05_Parameter_01.png" />
+    <Image Include="..\06_Parameter_02.png" />
+    <Image Include="..\07_Indirect_Access.png" />
     <Image Include="Auto\auto_no_const_reference.png" />
     <Image Include="Auto\decltype_auto_01.png" />
     <Image Include="Auto\decltype_auto_02.png" />

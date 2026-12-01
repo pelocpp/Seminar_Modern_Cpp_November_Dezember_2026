@@ -463,3 +463,64 @@ Typ ist SimpleClass:
 
 SimpleClass* pArray = new SimpleClass[5];
 
+=============================================================================================
+
+Was ist ein Lambda ??
+
+
+== Schnelle Antwort:
+
+   Eine anonyme Funktion  // Eine Inplace - Funktion ohne Namen.
+
+== Präzise Antwort:
+
+  Ein Objekt.
+
+  Von welcher Klasse ??? <=== Problem.
+
+  Hhhm , die ist versteckt.
+
+  Diese Klasse wird vom Übersetzer erzeugt:
+
+  In dieser Klasse wird der Aufrufoperator operator () hinzugefügt ...
+  mit dem Inhalt des Lambdas als Inhalt.
+
+
+Was sind die Konsequenzen dieser Beobachtung:
+
+In dieses Objekt können lokale Variablen aus der umgebenden Funktion
+übernommen werden.
+
+Dazu hat diese Klasse geeignete Konstruktoren.
+
+Es muss ferner beantwortet werden, ob diese Aufnahme durch Kopie oder als Referenz erfolgen soll.
+
+
+12:40   ===> 13:40 
+------------------
+
+
+
+
+
+
+
+
+
+Tool:
+
+Cpp Insights
+
+https://cppinsights.io/
+
+Ist kein Online - Compiler:
+
+Ist ein Converter:  Modern C++  ===> Classic C++
+
+Was heißt das in Bezug auf ein Lambda:
+
+Hier wurde nichts NEUES erfunden, sondern einfach eine anderen Schreibweise auf Vorhandenes umgesetzt.
+
+
+
+
