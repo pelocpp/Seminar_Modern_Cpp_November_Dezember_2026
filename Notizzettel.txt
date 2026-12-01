@@ -50,11 +50,13 @@ Plus
 
 Für Dienstag Morgen:
 
-== Referenz-Operator: &
+== Referenz-Operator: &: Jepp
 
-== Wozu Referenzen: Parameter-Übergabe (incl. const)
+== Wozu Referenzen: Parameter-Übergabe (incl. const): Jepp
 
-== Wir arbeiten new und delete ( alle 4 Beispiel )
+== Wir arbeiten new und delete ( alle 4 Beispiele ): Jepp
+
+== Lambda: Da fehlt noch was .....
 
 == Smart Pointer 
 
@@ -237,6 +239,7 @@ Ziel / Wunsch:
 // ==========================================================
 
 Zwischenfrage:
+----------------
 
 Wo liegen Daten / Variablen in C++ ?
 
@@ -244,9 +247,16 @@ A) Es gibt GLOBALE Variablen  (einmal definieren, woanders durch 'extern' bekann
 
 B) Es gibt LOKALE Variablen:
 
-   Die stehen zwischen { und } Klammern: Im Normalfall: Die Variablen in einer Methode / Funktion.
+   Die stehen zwischen { und } Klammern:
+   Im Normalfall: Die Variablen in einer Methode / Funktion.
+
+   Zwischenergebnisse
 
 C) Dynamisch allokierte Variablen
+
+   Anlegen, wenn man sie braucht.                      new
+   Freigeben, wenn man sie nicht mehr braucht          delete
+
 
 C++:
 
@@ -342,3 +352,114 @@ Oder
 	Was tut der ++ Operator auf dieser Adresse?
 
 	Danach: 0x000000776892f478:   RICHTIG  / Falsch: 75 - weil 1 int 
+
+=======================================================================
+
+Parameterübergabe
+-----------------
+
+Standard / Voreinstellung:
+
+Call-by-Copy  // Copy-by-Value:    VALUE:  Wert  // ==> Kopie
+
+=======================================================================
+
+Vergleich:
+
+https://github.com/pelocpp/cpp_modern/blob/master/GeneralSnippets/Architecture/Architecture_Comparison.md
+
+=======================================================================
+
+const = Schreibschutz
+
+=======================================================================
+
+Parameterübergabe:
+
+https://github.com/pelocpp/cpp_introduction/blob/master/Cpp_Introduction/Markdown/ParameterPassingTechniques.md
+
+=======================================================================
+
+Dynamische Speicherverwaltung                              // Grundlage:  Smart Pointer
+-----------------------------
+
+
+i)  Anlegen, wenn man sie braucht. 
+
+   new reserviert Speicher auf dem Heap.
+
+   Dieser ist auf unbestimmte Zeit verfügbar.
+
+   Wielange ???????????????????????????????
+
+
+
+ii) 
+
+  Freigeben, wenn man sie nicht mehr braucht:
+  
+  An delete die Adresse übergeben - dann ich der Speicher nicht mehr verfügbar.
+
+  Konsequenz: Die Adresse ist für den Zugriff auf den Heap NICHT mehr gültig, wegen des delete Aufrufs
+
+  Sollte ein zweiter delete - Aufruf auf DIESSELBE Adresse ausgeführt werden:
+  
+  ABSTURZ - weil keine gültige Adresse !!!!
+
+Merkregel:   "Zu jedem new ein delete !!!!!!!"
+
+
+Beispiel:
+
+ptr:    0x000001a38dcd83a0
+data:	0x000001a38dcd83a0    // Theoretisch: Ist eine Kopie von ptr:
+
+Achtung: Ein double-free   //  double-delete führt zum Absturz !!!!!!!!!!!!!!!!!!!!!!!!!
+
+
+
+
+Wenn wir einen Zeihger mit new anlegen:
+
+====> Man muss sich Gedanken machen: wer ist der Besitzer ??? Owner
+
+           ===> Der Besitzer ist für die Freigabe (delete) verantwortlich.
+
+
+==========================================================================
+
+Java // Python
+--------------
+
+Warum ist das hier kein Problem ????
+
+Da gibt es KEIN delete :-)))
+
+Der Speicher wird automatisch // durch Software verwaltet:  Müllabfuhr  // Garbage Collector
+
+
+Bemerkung:
+
+int zahlen [10];   // Feld // Array
+
+zahlen[5] = 123;   // der 5-er ist ein Offset / Abstand: Zur Anfangsadresse
+
+// ebenfalls schreibbar:
+
+*(zahlen + 5) = 123;   //ginge auch ... halt schwer lesbar
+
+
+
+
+Siehe auch
+
+https://github.com/pelocpp/cpp_introduction/blob/master/Cpp_Introduction/Markdown/DynamicMemory.md
+
+
+
+
+Typ ist SimpleClass:
+
+
+SimpleClass* pArray = new SimpleClass[5];
+

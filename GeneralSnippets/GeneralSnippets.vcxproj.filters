@@ -690,6 +690,12 @@
     <ClCompile Include="04_Topic_Scope_Exit.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="05_Topic_Parameter_Passing.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="06_Dynamic_Memory.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <None Include="..\Readme.md">
@@ -1336,6 +1342,18 @@
     <Image Include="Literatur\Buch_Robert_Nystrom_Building_Interpreters.png">
       <Filter>Resource Files</Filter>
     </Image>
+    <Image Include="..\01_Vector_Memory.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\02_Refernzen_in_Python.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\03_Stack_and_Heap.png">
+      <Filter>Resource Files</Filter>
+    </Image>
+    <Image Include="..\04_Adressen.png">
+      <Filter>Resource Files</Filter>
+    </Image>
   </ItemGroup>
   <ItemGroup>
     <Text Include="Reflection\Reflection_00_Compiler_Explorer.txt">
@@ -1350,6 +1368,6 @@
     <Text Include="Reflection\Reflection_03.txt">
       <Filter>Resource Files</Filter>
     </Text>
-    <Text Include="..\Readme.txt" />
+    <Text Include="..\Notizzettel.txt" />
   </ItemGroup>
 </Project>

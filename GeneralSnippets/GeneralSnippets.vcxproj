@@ -151,6 +151,8 @@
     <ClCompile Include="02_Templates.cpp" />
     <ClCompile Include="03_References_and_Pointer.cpp" />
     <ClCompile Include="04_Topic_Scope_Exit.cpp" />
+    <ClCompile Include="05_Topic_Parameter_Passing.cpp" />
+    <ClCompile Include="06_Dynamic_Memory.cpp" />
     <ClCompile Include="Accumulate\Accumulate.cpp" />
     <ClCompile Include="Accumulate\Module_Accumulate.ixx" />
     <ClCompile Include="Algorithms\Algorithms.cpp" />
@@ -535,6 +537,10 @@
     <ClCompile Include="TemplateClassBasics\AnotherArray.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <Image Include="..\01_Vector_Memory.png" />
+    <Image Include="..\02_Refernzen_in_Python.png" />
+    <Image Include="..\03_Stack_and_Heap.png" />
+    <Image Include="..\04_Adressen.png" />
     <Image Include="Auto\auto_no_const_reference.png" />
     <Image Include="Auto\decltype_auto_01.png" />
     <Image Include="Auto\decltype_auto_02.png" />
@@ -593,7 +599,7 @@
     <Image Include="WeakPtr\cycle.jpg" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\Readme.txt" />
+    <Text Include="..\Notizzettel.txt" />
     <Text Include="Reflection\Reflection_00_Compiler_Explorer.txt" />
     <Text Include="Reflection\Reflection_01.txt" />
     <Text Include="Reflection\Reflection_02.txt" />

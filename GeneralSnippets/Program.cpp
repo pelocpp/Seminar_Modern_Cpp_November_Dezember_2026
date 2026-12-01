@@ -20,7 +20,8 @@ import std;
 extern void main_seminar_stl_intro();
 extern void main_seminar_templates();
 extern void main_references_pointer();
-
+extern void main_parameter_passing();
+extern void main_dynamic_memory();
 
 
 // Definition einer globalen Variablen
@@ -32,7 +33,7 @@ int main()
 {
     // std::println("globaleVariable: {}", globaleVariable);
 
-    main_references_pointer();
+    main_dynamic_memory();
     return 0;
 
     std::println(MessageText);
