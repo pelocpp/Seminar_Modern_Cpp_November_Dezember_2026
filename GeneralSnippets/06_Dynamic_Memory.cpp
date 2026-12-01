@@ -31,7 +31,7 @@ public:
 void main_dynamic_memory_01()
 {
     // eine int-Variable dynamisch / auf dem Heap anlegen
-    int* ptr = new int(123);
+    int* ptr = new int(123);    // Wer ist der Besitzer (Owner) dieser Variablen ??? UNterprogramm main_dynamic_memory_01
 
     // ..........................
     // Wert der Variablen auf 456 ändern
@@ -43,7 +43,7 @@ void main_dynamic_memory_01()
 // ============================================
 
 // kein Besitzer
-void verarbeitung(int* data)
+void verarbeitung(int* data)    // Zwei Besitzer: Parameter 'data' von Verarbeitung
 {
     int value = *data;            // *:  Wert-von Operator
     std::println("Data ===> {}", value);
@@ -55,7 +55,8 @@ void verarbeitung(int* data)
 void main_dynamic_memory_01_a()
 {
     // eine int-Variable dynamisch / auf dem Heap anlegen
-    int* ptr = new int(10);
+
+    int* ptr = new int(10);    // Zwei Besitzer: Variable 'ptr' von main_dynamic_memory_01_a
 
     // ....
     verarbeitung(ptr);

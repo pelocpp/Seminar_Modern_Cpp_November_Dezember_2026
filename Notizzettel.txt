@@ -34,7 +34,11 @@ ToDo:
 
 == Scope Exit // Offiziell in C++ 23:  Mittwoch
 
-== Smart Pointer // Function Pointer: Dienstag
+== Smart Pointer
+
+== std::enabled_shared_from_this
+
+== Function Pointer: Jepp .. incl. std::function
 
 == Templates: Selber Templates // Nested Templates 
 
@@ -44,7 +48,6 @@ ToDo:
 
 == Threads & MT  // Future / Promises // JThread
 
-== std::enabled_shared_from_this
 
 Plus
 
@@ -56,9 +59,40 @@ Für Dienstag Morgen:
 
 == Wir arbeiten new und delete ( alle 4 Beispiele ): Jepp
 
-== Lambda: Da fehlt noch was .....
+== Lambda: Da fehlt noch was .....: Jepp
+
+== Neue Form der Initialisierung: Jepp
+
+
+---------------------------
+
+Mittwoch:
+
+Vormittag
+----------
+
+== Kopier-Konstruktor: wiederholen
+
+== Move-Semantik: Zu Ende machen
+   Frage: Muss ich das immer machen ???
 
 == Smart Pointer 
+
+== std::enabled_shared_from_this
+
+== Concepts / Constraints
+
+== Spaceship Operator:  Mittwoch
+
+== Scope Exit // Offiziell in C++ 23:  Mittwoch
+
+
+Nachmittag:
+----------
+
+== Threads & MT  // Future / Promises // JThread
+
+
 
 
 ============================================
@@ -496,16 +530,6 @@ Dazu hat diese Klasse geeignete Konstruktoren.
 Es muss ferner beantwortet werden, ob diese Aufnahme durch Kopie oder als Referenz erfolgen soll.
 
 
-12:40   ===> 13:40 
-------------------
-
-
-
-
-
-
-
-
 
 Tool:
 
@@ -521,6 +545,364 @@ Was heißt das in Bezug auf ein Lambda:
 
 Hier wurde nichts NEUES erfunden, sondern einfach eine anderen Schreibweise auf Vorhandenes umgesetzt.
 
+========================================================================
+
+[] bei Lambdas:   Lambda Capture // to capture  : fangen ... erfassen ..
+
+Achtung:
+
+== Kopie wird zum Zeitpunkt in der Erstellung des Lambda-Objekts erstellt.
+== Mit Referenz wird auf den aktuellen  Wert zugegriffen.
+
+========================================================================
+
+Wo werden Lambdas häufig benutzt:
+
+a) Bei STL Algorithmen
+
+b) Man kann durch ein Lambda Daten und eine Methode aufheben ..............
+   und später ausführen.
+
+===================================================
+
+Was ist ein Funktionszeiger:   Die Adresse einer Funktion
+
+ACHTUNG: Einfache Lambdas (Was ist das: Solche mit LEEREN [])   // Die Klammern werden auch als Closure bezeichnet.
+  lassen sich ebenfalls in Funktionszeigern ablegen.            // Leerer Closure ==> keine Werte in den []
+
+
+Der Maschinencode einer Funktion liegt im Code-Segment.
+
+Hier gibt es eine erste Anweisung. 
+
+Die Adresse dieser ersten Anweisung kann man in einem Funktionszeiger in C/C++ abspeichern.
+
+// :(
+
+Wozu:
+
+a) Um diese Funktion "später" aufzurufen
+
+b) Um Tabellen mit Funktionen zu erstellen:  Tabelle == std::vector
+
+====================
+
+#include <stdio.h>
+
+// Define functions with the same signature
+int add(int a, int b) {
+    return a + b;
+}
+
+int subtract(int a, int b) {
+    return a - b;
+}
+
+int multiply(int a, int b) {
+    return a * b;
+}
+
+int divide(int a, int b) {
+    return a / b;
+}
+
+// Define the function pointer type
+typedef int (*Operation)(int, int);
+
+// Create a table of function pointers
+Operation operations[] = {
+    add,
+    subtract,
+    multiply,
+    divide
+};
+
+int (*Operation)(int, int)  operations[] = {    // array von 4 Adressen:  Von Funktionen
+    add,
+    subtract,
+    multiply,
+    divide
+};
+
+int main(void) {
+    int a = 20;
+    int b = 5;
+
+    // Call functions through the table
+    printf("Add:      %d\n", operations[0](a, b));
+    printf("Subtract: %d\n", operations[1](a, b));
+    printf("Multiply: %d\n", operations[2](a, b));
+    printf("Divide:   %d\n", operations[3](a, b));
+
+    return 0;
+}
+
+
+int main(void) {
+    int a = 20;
+    int b = 5;
+
+	// Printf("Welche Operation wollen Sie ausführen: Add, Sub, Mul oder Div");
+	// Printf("Geben Sie hierfür einen Wert 0, 1, 2 oder 3 ein");
+
+	int n = 2;   // Mul
+
+	operations[2](a, b));   // damit wird multipliziert
+
+
+    // Call functions through the table
+    printf("Add:      %d\n", operations[0](a, b));
+    printf("Subtract: %d\n", operations[1](a, b));
+    printf("Multiply: %d\n", operations[2](a, b));
+    printf("Divide:   %d\n", operations[3](a, b));
+
+    return 0;
+}
+
+// =====================================================
+// 2. Beispiel
+
+#include <stdint.h>
+#include <stdbool.h>
+
+// States
+typedef enum {
+    LED_OFF,
+    LED_ON,
+    LED_BLINK,
+    LED_STATE_COUNT
+} LedState;
+
+// Lesbare Konstanten:   Statt 0 sollte man sagen LED_OFF 
+typedef enum {
+    LED_OFF = 0,
+    LED_ON = 1,
+    LED_BLINK = 2,
+    LED_STATE_COUNT = 3
+} LedState;
+
+// Function pointer type: Die Schnittstelle für eine Menge von Funktionen
+typedef void (*LedHandler)(void);
+
+// Hardware abstraction (example)
+void led_set(bool on)
+{
+    // GPIO write would happen here
+}
+
+// State functions
+void led_off_handler(void)
+{
+    led_set(false);
+}
+
+void led_on_handler(void)
+{
+    led_set(true);
+}
+
+void led_blink_handler(void)
+{
+    // Toggle LED
+    static bool led_status = false;
+
+    led_status = !led_status;
+    led_set(led_status);
+}
+
+// Function pointer table
+static const LedHandler led_handlers[LED_STATE_COUNT] = {
+    [LED_OFF]   = led_off_handler,
+    [LED_ON]    = led_on_handler,
+    [LED_BLINK] = led_blink_handler
+};
+
+// Zur Syntax: diese hier ist sehr selten ... oder NEU:
+
+// designated initializer syntax
+
+Man kann hier die Position in einem Array explizit durch einen Index festlegen:
+
+static void arrays_03()
+{
+    /* designated initializer syntax
+    */
+
+	// simple, shortest syntax
+    int vector1[3] = { 1, 2, 3 };
+
+
+    // standard syntax
+    int vector1[3] = { [0] = 1, [1] = 2, [2] = 3 };
+
+    // length of array is calculated
+    int vector2[] = { [0] = 1, [1] = 2, [2] = 3 };
+
+    // order of initializers doesn't matter  // andere Reihgenfolge
+    int vector3[3] = { [2] = 3, [1] = 2, [0] = 1 };
+
+    // list of order initializers may be uncomplete
+    int vector4[3] = { [2] = 3 };
+
+    // length of array is calculated again,
+    // list of order initializers may be uncomplete
+    int vector5[] = { [10] = 10 };
+}
 
 
 
+
+// oder einfacher
+
+static const LedHandler led_handlers[] = {    // 3 Adressen von Funktionen
+    led_off_handler,
+    led_on_handler,
+    led_blink_handler
+};
+
+
+
+// Current state
+static LedState current_state = LED_OFF;
+
+// State machine execution
+void led_task(void)
+{
+    led_handlers[current_state]();
+}
+
+// Change state
+void led_set_state(LedState new_state)
+{
+    if (new_state < LED_STATE_COUNT) {
+        current_state = new_state;
+    }
+}
+
+// ================================================================
+
+Funktionszeiger:
+
+2 Ebenen:
+
+== A) Ebene: C-Funktionen oder LAMBDAS mit leerem Closure (leeren [])
+== B) Ebene: LAMBDAS mit NICHT-leerem Closure (std::function)  // std::bind (veraltet)
+
+====================================================================
+
+In den meisten Fällen kann man std::bind
+
+durch ein Lambda ersetzen.
+
+====================================================================
+
+
+    double d2(n);    // Vorbelegung
+00007FF6BBD0DA6C  cvtsi2sd    xmm0,dword ptr [n]     
+00007FF6BBD0DA71  movsd       mmword ptr [d2],xmm0  
+
+Convert Doubleword Integer to Scalar Double- Precision Floating-Point Value
+---------------------------------------------------------------------------
+
+Kostet Zeit
+
+n ist ein int-Wert:   4 Bytes: Wie werden die Bits dieser 4 Bytes berechnet:
+
+Verfahren // Algorithmus:  123 ==> 01111011
+
+Zweier-Komplement  // Zweierkomplementdarstellung
+
+
+
+Wie wird double im Speicher ( Bits ) abgelegt:
+
+NICHT: Zweier-Komplement 
+
+Im Format gemäß IEEE Spezifikation:
+
+Beispiel:
+
+ double d(n);   ==> Konsequenz: Der n in der Zweierkomplementdarstellung muss nach IEEE konvertiert werden.
+
+=====================
+
+Smart Pointer
+
+int* ptr = new int(123);
+
+Problem: Wird delete zuverlässig aufgerufen ??????????????????
+
+Lösung:
+
+Man hat bzgl. new und delete Alternativen gesucht:
+
+Das Problem des fehlende delete lösen / Verbessern .
+
+
+=================================================================
+
+Zählervariable: Wieviele Besitzer ???
+
+=================================================================
+
+Verschieben: Was ist das ?????????????????????
+
+Was ist Verschieben ???  Move-Semantik
+
+Das erkläre ich in 2 Teilen:
+
+a) Referenzen: Es gibt ab C++ 11 tatsächlich eine ZWEITE Variante von Referenzen.
+
+   RValue:   Whyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
+b) Was ist verschieben ??
+
+======================================================
+
+Was hat es mit dem "Namen" auf sich ????????????????????????
+
+Kann jemand später das Objekt noch verwenden:
+
+a) Es hat einen Namen: Ja
+
+b) Es hat keinen Namen: Nein
+
+======================================================
+
+Für die Referenzen gibt es Namen:
+
+LValue: Left:        a = b;       // Links: Interessiert ===========> Adresse
+
+   Auch: Das Objekt MUSS einen Namen haben - wie 'a'
+
+RValue: Right:       a = 1 + 2;   // Rechts:   Interessiert ===========> Wert 
+
+   Auch: Hier geht es um einen tmp. Ausdruck / etwas OHNE einen Namen
+
+Die Namen sind sub-optimal :)
+
+======================================================
+
+Was ist verschieben ??
+
+i)  0x0000026a232b40 a0       Ist irgendwo am Stack // Nicht im Vektor (!!!) // Wird gerade wieder freigegeben
+
+ii) 0x0000026a232b45 70       Es wird umkopiert in ein zweites Objekt, das sich im Vektor befindet
+
+Hmmmmmmmmmmmmmmmm ... warum geht das nicht in EINEM Schritt ???
+
+Historisch: Das ist die Architektur einer mit Wertsemantik behafteten Programmiersprache.
+
+
+2. Durchlauf:
+
+0x0000018370b744 90
+
+Nicht mit KOPIEREN eines - am Stack gebildeten - Objekts, sondern mit VERSCHIEBEN.
+
+
+=======================================================
+
+Kopier-Konstruktor: Der erstellt eine Kopie eines vorhandenen Objekts - desselben Typs
+
+    BigData::BigData(const BigData& other) {

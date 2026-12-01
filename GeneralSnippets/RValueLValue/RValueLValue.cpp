@@ -9,13 +9,14 @@ import std;
 namespace {
 
     // lvalue reference
-    void sayHello(std::string& message) {
+    void sayHello(std::string& message) {        // Keine Kopie / Zugriff auf das Original
         std::println("sayHello [std::string&]:  {}", message);
     }
 
     // rvalue reference
     void sayHello(std::string&& message) {
         std::println("sayHello [std::string&&]: {}", message);
+        message.clear();
     }
 
     void rvalue_lvalue_01() {
@@ -23,21 +24,34 @@ namespace {
         std::string a = "Hello";
         std::string b = " World";
 
-        sayHello(a);
-        sayHello(a + b);
+        sayHello(a);   // C++m  Referenz: Alias für ein anderes Objekt: An einem Namen fest gemacht.
+
+        std::string&& rs = a + b;
+
+        sayHello(a + b);    // a + b:  Aneinanderhängen von Zeichenketten: "Hello World"
     }
 
     // -------------------------------------------------------------------
 
     void helper(std::string&& message)
     {
-        sayHello(message);
-        // sayHello(std::move(message));    // casting an lvalue to an rvalue
+        sayHello(message);    // <===================== Welches sayHello wird aufgerufen
+                              // A) sayHello &&: Begründung: Der Typ ist derselbe
+                              // B) sayHello &: "Hello" hat in Zeil 35 einen Namen bekommen (message)
+
+        sayHello(std::move(message));    // <===================== Welches sayHello wird aufgerufen
+        // Hmmmmmm: std::move "entfernt den Namen"
+        // A) sayHello &&: Begründung: Der Typ ist derselbe
+        // B) sayHello &: "Hello" hat in Zeil 35 einen Namen bekommen (message)
     }
 
     void rvalue_lvalue_02()
     {
-        helper(std::string("Where are we going ..."));
+        std::string a = "Hello";
+
+        helper("Hello");
+
+       // helper(std::string("Where are we going ..."));
     }
 
     // -------------------------------------------------------------------

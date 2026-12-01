@@ -4,6 +4,7 @@
 #include <algorithm>
 #include <deque>
 #include <string>
+#include <functional>
 
 void main_seminar_stl_intro_01()
 {
@@ -245,6 +246,112 @@ void main_seminar_stl_intro_20()
 }
 
 
+void main_seminar_stl_intro_21()
+{
+    std::string header("====> ");   // lokale Variable von dem Unterprogramm 'main_seminar_stl_intro_20'
+
+    std::vector<int> numbers = { 1, 2, 3, 4, 5 };
+
+    auto myLambda = [&](int value) {
+        std::println("Wert: {} {}", header, value);
+    };
+
+    std::for_each(
+        numbers.begin(),
+        numbers.end(),
+        myLambda
+    );
+
+    std::println("Done.");
+}
+
+void main_seminar_stl_intro_22()
+{
+    int n = 1;   // 2 lokale Variablen
+    int m = 2;
+
+    []() {};
+    []{};
+
+    auto l1 = [=] (int arg) { std::println("Copy:      {} {} - Arg: {}", n, m, arg); };     // Kopie
+    auto l2 = [&]() { std::println("Reference: {} {}", n, m); };     // Referenz
+    auto l3 = [&, m]() { std::println("Both:      {} {}", n, m); };  // Mischung: Alles als Referenz, mit Ausnahme von ....
+    auto l4 = [=, &m]() { std::println("More both: {} {}", n, m); }; // Mischung: Alles als Kopie, mit Ausnahme von ....
+
+    n = 3;  // die lokalen Variablen werden gändert .................
+    m = 4;
+
+    l1(123);
+    l2();
+    l3();
+    l4();
+}
+
+
+void tueWas(int arg)
+{
+    std::println("Tue Was spaeter mit {}", arg);
+}
+
+// A) Ebene: C-Funktionen oder LAMBDAS mit leerem Closure (leeren [])
+void main_seminar_stl_intro_23()
+{
+    int n = 1;   // 2 lokale Variablen
+    int m = 2;
+
+    tueWas(123);
+
+    auto lSimple = [] (int arg) { std::println("Tue Was spaeter mit {}", arg); };   // Simpel: Leere [] // Kein Zugriff auf lokale Variablen
+
+    // wie können wir einen Lambda aufheben?
+    // i) als Funktionszeiger (klassisch in C schon vorhanden)
+
+    void (*fp) (int) = lSimple;  // fp ist ein Funktionszeiger
+ 
+    // Container zum Aufheben von Funktionen
+    std::vector<void (*) (int)> simpleEvents;
+    simpleEvents.push_back(lSimple);
+    simpleEvents.push_back(lSimple);
+    simpleEvents.push_back(tueWas);
+
+    // ................  tue was anderes
+
+    // jetzt die abgespeicherten Funktionen aufrufen
+    for (int i = 0; i < simpleEvents.size(); ++i) {
+
+        auto func = simpleEvents[i];
+        func( 2 * i );
+    }
+}
+
+
+void main_seminar_stl_intro_24()
+{
+    int n = 1;   // 2 lokale Variablen
+    int m = 2;
+
+    auto lambda = [=](int arg) { std::println("Tue Was spaeter ... mit {} und {} und dem Parameter {}", n, m, arg); };
+
+    // wie können wir einen Lambda aufheben?
+    // Mit einem Objekt des Typs  std::function // Template /// Schablone
+    // Hier für typename T:   Die Schnittstelle der Funktion
+
+    std::function<void (int) > myFunction = lambda;
+
+    // Container zum Aufheben von Funktionen bzw. Lambdas
+    std::vector<std::function< void(int)>> events;
+    events.push_back(myFunction);
+    events.push_back(myFunction);
+
+    // ................  tue was anderes
+
+    // jetzt die abgespeicherten Funktionen aufrufen
+    for (int i = 0; i < events.size(); ++i) {
+
+        auto func = events[i];
+        func( 2 * i);
+    }
+}
 
 
 // Deklaration des Vertrauens // wird nicht überprüft 
@@ -252,15 +359,7 @@ extern int globaleVariableZWEI;
 
 void main_seminar_stl_intro()
 {
-    std::println("in Unterprogramm main_seminar_stl_intro: globaleVariable: {}", globaleVariableZWEI);
 
-    //main_seminar_stl_intro_01();
-    //main_seminar_stl_intro_02();
-    //main_seminar_stl_intro_03();
-    //main_seminar_stl_intro_04();
-  //  main_seminar_stl_intro_05();
-  //  main_seminar_stl_intro_06();
-   // main_seminar_stl_intro_10();
-    main_seminar_stl_intro_20();
+    main_seminar_stl_intro_24();
 
 }

@@ -153,6 +153,7 @@
     <ClCompile Include="04_Topic_Scope_Exit.cpp" />
     <ClCompile Include="05_Topic_Parameter_Passing.cpp" />
     <ClCompile Include="06_Dynamic_Memory.cpp" />
+    <ClCompile Include="07_Initialization.cpp" />
     <ClCompile Include="Accumulate\Accumulate.cpp" />
     <ClCompile Include="Accumulate\Module_Accumulate.ixx" />
     <ClCompile Include="Algorithms\Algorithms.cpp" />

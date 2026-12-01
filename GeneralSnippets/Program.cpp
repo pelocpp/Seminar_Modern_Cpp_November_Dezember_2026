@@ -22,6 +22,7 @@ extern void main_seminar_templates();
 extern void main_references_pointer();
 extern void main_parameter_passing();
 extern void main_dynamic_memory();
+extern void main_initialization();
 
 
 // Definition einer globalen Variablen
@@ -33,8 +34,8 @@ int main()
 {
     // std::println("globaleVariable: {}", globaleVariable);
 
-    main_seminar_stl_intro();
-    return 0;
+    //main_initialization();
+    //return 0;
 
     std::println(MessageText);
 
@@ -92,7 +93,7 @@ int main()
         //main_metaprogramming_02(); 
         //main_modularized_standard_library();
         //main_modules_hello_world();
-        //main_move_semantics();
+        main_move_semantics();
         //main_optional();
         //main_perfect_forwarding();
         //main_placement_new();
