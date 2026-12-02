@@ -24,6 +24,9 @@ extern void main_parameter_passing();
 extern void main_dynamic_memory();
 extern void main_initialization();
 extern void rules();
+extern void main_shared_from_this();
+
+
 
 
 // Definition einer globalen Variablen
@@ -35,8 +38,8 @@ int main()
 {
     // std::println("globaleVariable: {}", globaleVariable);
 
-    //rules();
-    //return 123;
+    main_shared_from_this();
+    return 123;
 
     std::println(MessageText);
 
@@ -138,7 +141,7 @@ int main()
         //main_virtual_override_final();
         // main_weak_pointer();
 
-        main_exercises();
+      //  main_exercises();
     }
     catch (const std::exception& ex) {
         std::println("Exception: {}", ex.what());

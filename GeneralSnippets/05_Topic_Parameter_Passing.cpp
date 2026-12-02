@@ -20,6 +20,8 @@ public:
     MyTime(int hours, int minutes, int seconds)
         : m_hours (hours), m_minutes(minutes), m_seconds(seconds)
     {
+        int eineLokaleVariable = 0;
+        m_hours = 12;   
     }
 };
 

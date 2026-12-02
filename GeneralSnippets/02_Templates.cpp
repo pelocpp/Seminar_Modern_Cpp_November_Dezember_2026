@@ -20,9 +20,15 @@ public:
     static double div(double x, double y) { return x / y; }
 };
 
+// generic programming
+// using <type_traits>
+template <typename T>
+concept Numerical = std::is_integral<T>::value || std::is_floating_point<T>::value;   // ein Konzept
+
 // Feature von Sprachen:  Schablonen / Templates
 // Ist nur eine Beschreibung einer Klasse  // class template // Klassentemplate // Klassenschablone
 template <typename T>
+    requires Numerical<T>
 class Calculator
 {
 public:
@@ -46,7 +52,9 @@ public:
 //}
 
 // Mit einer Schablone bin ich flexibler
+// Mein Wunsch: maximum soll nur für numerische Werte gehen, nicht für Zeichenketten
 template <typename T>
+    requires Numerical<T>     // ein requirement ist eine Einschänkung  // Constraint
 T maximum(T a, T b) {
     if (a <= b) {
         return a;
@@ -168,6 +176,14 @@ void main_seminar_templates_introduction()
     // double dmaxi = maximum<double>(dx, dy);
     // oder noch kürzer
     double dmaxi = maximum(dx, dy);
+
+    // oder
+    //std::string a("ABC");
+    //std::string b("abc");
+    //// ist aber nicht erwünscht
+    //std::string smaxi = maximum(a, b);   // Nope -das will ich nicht für Zeichenketten !!! int oder double...
+
+
 
     // =======================================================
 

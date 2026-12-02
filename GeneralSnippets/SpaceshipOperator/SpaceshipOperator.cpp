@@ -5,6 +5,7 @@
 module;
 
 #include <cctype>     // module implementation too unstable
+#include <compare>     // module implementation too unstable
 
 module modern_cpp:spaceship_operator;
 
@@ -80,7 +81,7 @@ namespace Comparison_Categories
         int a = 1;
         int b = 2;
 
-        auto result = a <=> b;    //  std::strong_ordering
+        std::strong_ordering result = a <=> b;    //  std::strong_ordering
 
         if (result < 0) {
             std::println("a < b");
@@ -109,7 +110,7 @@ namespace Comparison_Categories
         double a = 1.5;
         double b = 2.5;
 
-        auto result = a <=> b;    //  std::partial_ordering
+        std::partial_ordering result = a <=> b;    //  std::partial_ordering
 
         if (result < 0) {
             std::println("a < b");
@@ -159,7 +160,7 @@ namespace Comparison_Categories
             std::transform(b.begin(), b.end(), b.begin(), ::tolower);
 
             return a <=> b;  // std::string's <=> returns strong_ordering,
-                             // but we return std::weak_ordering to signal "equivalent, not equal"
+                             // but we return std::weak_ordering to signal "equivalent, not equal"   // "ABC" - "abc" // gleich
         }
 
         bool operator== (const CaseInsensitiveString& other) const {
@@ -335,7 +336,7 @@ namespace Spaceship_Operator_Custom_Implementation
         double      m_salary;
 
         // only want to compare by id — salary and name don't matter for ordering
-        std::strong_ordering operator<=>(const Employee& other) const {
+        std::strong_ordering operator <=> (const Employee& other) const {
             return m_id <=> other.m_id;
         }
 
@@ -353,6 +354,33 @@ namespace Spaceship_Operator_Custom_Implementation
         if (employee < anotherEmployee) {
             std::println("Mueller was hired earlier.");
         }
+
+        if (employee <= anotherEmployee) {
+            std::println("Mueller was hired earlier.");
+        }
+
+        if (employee > anotherEmployee) {
+            std::println("Mueller was hired earlier.");
+        }
+
+
+        if (employee >= anotherEmployee) {
+            std::println("Mueller was hired earlier.");
+        }
+
+
+        if (employee == anotherEmployee) {
+            std::println("Mueller was hired earlier.");
+        }
+
+
+        if (employee != anotherEmployee) {
+            std::println("Mueller was hired earlier.");
+        }
+
+
+
+
     }
 }
 

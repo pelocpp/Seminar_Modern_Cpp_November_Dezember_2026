@@ -1,4 +1,16 @@
+========================
+
 Peter Loos
+
+peter.loos@gmx.de
+-----------------
+
+https://github.com/pelocpp
+
+
+========================
+
+
 
 30+ Jahre
 
@@ -30,7 +42,7 @@ https://github.com/pelocpp
 
 ToDo:
 
-== Spaceship Operator:  Mittwoch
+== Spaceship Operator:  :Jepp
 
 == Scope Exit // Offiziell in C++ 23:  Mittwoch
 
@@ -46,7 +58,7 @@ ToDo:
 
 == Concepts / Constraints
 
-== Threads & MT  // Future / Promises // JThread
+== Threads & MT  // Future (std::async) / Promises // JThread
 
 
 Plus
@@ -80,7 +92,7 @@ Vormittag
 
 == Smart Pointer : Jepp
 
-== std::enabled_shared_from_this
+== std::enabled_shared_from_this: Jepp
 
 == Concepts / Constraints
 
@@ -92,7 +104,7 @@ Vormittag
 Nachmittag:
 ----------
 
-== Threads & MT  // Future / Promises // JThread
+== Threads & MT  // Future / Promises // JThread: Jepp
 
 
 
@@ -1204,7 +1216,125 @@ a) Das Kind "besitzt" seine Mutter:  SW Design
 =====================================================================
 =====================================================================
 
+Das Observer Pattern
 
-14 Uhr
-----
+https://github.com/pelocpp/cpp_design_patterns/blob/master/Patterns/Observer/Resources/Readme.md
 
+Hintergrund:
+
+shared_from_this()
+
+Worum geht es ???
+
+a) Klassische Welt:   new, delete,   als auch this:
+
+   'this' tritt nur in Methoden in Erscheinung:
+
+b) Es kann sein, dass unser Objekt via 'std::make_shared' kreiert worden ist.
+
+   'this' tritt nach wie vor auch hier in Methoden in Erscheinung.
+
+   ABER: Möglicherweise erwartet jemand "anderes" von uns einen Smart Pointer (std::shared_ptr)
+
+   "std::make_shared(this);"  NEIN, das geht so nicht .........
+
+   Vom "this" zu einem "std::shared_ptr(this)"
+ 
+c) Wie geht das:
+
+   A) class Observer : public IObserver, public std::enable_shared_from_this<Observer> {
+
+	Da muss man sich von der Vaterklasse 'std::enable_shared_from_this' ableiten.
+
+	Konsequent: Man kann etwas "erben"
+
+	B) Man erbt eben die Methode 'shared_from_this()'
+
+	Diese liefert einen std::shared_ptr "von uns" / "von this" zurück:
+
+	'shared_from_this()' geht nur in einer METHODE.
+
+
+
+
+Nebenbemerkung:
+
+Gibt es ein Probklem beim Abmelden ???
+
+Naja: Da muss man 2 std::weak_ptr vergleichen:  wp1 == wp2.   Vorsicht: der operator == existiert nicht für std::weak_ptr
+
+
+==============================================================================================
+
+Multithreading
+--------------
+
+Was ist ein Thread ?
+
+Die Möglichkeit, ein Funktion zeitgleich zu anderen Funktionen auszuführen.
+
+Klasse std::thread
+
+Name Thread:  Faden   
+
+Jeder Thread hat eine ID // eine Idendität:
+
+   eine eindeutige Zahl.
+
+Einen Thread starten: Einfach !!!
+
+Beenden: Tut er von selbst.
+
+Mini- Problem: Ein Thread belegt im unterlagerten Betriebssystem Resources.
+
+Wer gibt diese Resources frei ????????????????????
+
+join():  Wartet auf das Ende des Threads am Objekt:
+
+
+
+detach()
+
+==============================================
+
+Klasse  std::jthread
+
+Kommt ohne join oder detach aus.
+
+Wofür steht J:
+
+a) für Join
+
+b) Für Nicolai Jossutis
+
+==============================================
+
+Blockaden sind in der Praxis problematisch: Sollte man vermeiden.
+
+Haha: Wieeeee ????????
+
+Mit Wait_for
+
+===============
+
+Was ist  Boilerplate Code
+
+C++: Das Feature "Überladen von Operatoren"
+
+operator =
+
+operator ()
+
+Einfacherer Anwendungsfall.  < operator
+
+============================================================
+
+std::thread oder std::async
+
+I would go for std::async ===> std::future  ==> get.
+
+Im Thread wird elegant mit "return" in den Datenkanal geschrieben.
+
+============================================================
+Ende
+============================================================
