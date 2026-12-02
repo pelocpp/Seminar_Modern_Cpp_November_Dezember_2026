@@ -31,7 +31,7 @@ public:
 void main_dynamic_memory_01()
 {
     // eine int-Variable dynamisch / auf dem Heap anlegen
-    int* ptr = new int(123);    // Wer ist der Besitzer (Owner) dieser Variablen ??? UNterprogramm main_dynamic_memory_01
+    int* ptr = new int(123);    // Wer ist der Besitzer (Owner) dieser Variablen ??? Unterprogramm main_dynamic_memory_01
 
     // ..........................
     // Wert der Variablen auf 456 ändern

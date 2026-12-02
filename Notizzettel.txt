@@ -71,12 +71,14 @@ Mittwoch:
 Vormittag
 ----------
 
-== Kopier-Konstruktor: wiederholen
+== Kopier-Konstruktor: wiederholen: Jepp
+
+   Rule-of-Three / Rule-of-Five / Rule-of-Zero
 
 == Move-Semantik: Zu Ende machen
-   Frage: Muss ich das immer machen ???
+   Frage: Muss ich das immer machen ???: Jepp
 
-== Smart Pointer 
+== Smart Pointer : Jepp
 
 == std::enabled_shared_from_this
 
@@ -906,3 +908,303 @@ Nicht mit KOPIEREN eines - am Stack gebildeten - Objekts, sondern mit VERSCHIEBE
 Kopier-Konstruktor: Der erstellt eine Kopie eines vorhandenen Objekts - desselben Typs
 
     BigData::BigData(const BigData& other) {
+
+
+=======================================================
+
+
+Regeln:
+
+1. Regel: Klassen mit new MÜSSEN einen Destruktor haben.
+
+
+Begriff:  Scope:
+
+Was ist ein Scope:  Bereich:
+
+Alles zwischen zwei Klammern { }
+
+
+Bemerkung:
+
+Python hat auch Scopes:
+
+Alles, was um 4 Blanks eingerückt ist.
+
+Das Ende eines Sopes hat eine besondere Bedeutung:
+
+Der Compiler fügt hier spezielle Anweisungen ein: Aufrufe von Destruktoren.
+
+==================================================================================================
+
+https://github.com/pelocpp/cpp_introduction/blob/master/Cpp_Introduction/Markdown/RuleOfThree.md
+
+
+
+Ist new best practice ????????????????????
+
+a) Schon, weil ich nicht ALLES vor dem Start weiß, was ich während der Laufzeit benötige.
+
+  Beispiel: Meinungsumfrage:  100 Personen, 300 Personen : ????????????  1000 Personen globalen Speicher an. Das ist ein BAD Practice
+
+  Besser: Platz für 100 Personen.  Hmmm, jetzt kommt der 101 
+
+  Umkopieren: 150 // unten die ersten 100 umkopieren // Oben: 50 freie Plätze ...
+
+b) Besser als new: Smart Pointer
+
+
+2. Regel: Klassen mit new MÜSSEN für KOPIEN einen eigenen Konstruktor haben:
+
+   2 Probleme sind zu Lösen: 
+
+   a) Ist die Standard Kopie eine "gute Kopie" ???
+
+   b) Derselbe Zeiger // der kopierte Zeiger wird 2 Mal delete'd ==> ABSTURZ
+
+   Lösung:  Kopier-Konstruktor
+
+   MyBigData(const MyBigData& other)    // Schnittstelle eines Kopier-Konstruktor
+
+
+Nebenbemerkung:
+
+Die STL Algorithmen arbeiten auch mit ZEIGERN !!!
+
+
+3. Regel: Klassen mit new MÜSSEN für die Wertzuweisung den Operator "operator=" implementieren.
+
+Rule-of-Three:
+=============
+
+1. Regel: Klassen mit new MÜSSEN einen Destruktor haben.
+2. Regel: Klassen mit new MÜSSEN für KOPIEN einen eigenen Konstruktor haben:
+3. Regel: Klassen mit new MÜSSEN für die Wertzuweisung den Operator "operator=" implementieren.
+
+
+Frage: 
+
+Hast du new - Aufrufe in Methoden von Klassen ?
+
+Antwort: JA, dann muss du diese 3 Methoden / Operatoren implementieren.
+
+
+Rule-of-Five:
+=============
+
+4. Regel: Klassen mit new KÖNNEN für das Verschieben einen eigenen Konstruktor haben:
+5. Regel: Klassen mit new KÖNNEN für die verschiebende Wertzuweisung den Operator "operator=" eigens implementieren.
+
+        ~BigData();                               // Destruktor
+
+        // copy semantics
+        BigData(const BigData&);                  // copy c'tor
+        BigData& operator= (const BigData&);      // copy assignment
+
+        // move semantics
+        BigData(BigData&&) noexcept;              // move c'tor
+        BigData& operator= (BigData&&) noexcept;  // move assignment
+
+
+	Verschieben:  Smart Pointer Klassen
+
+
+======================================================================
+
+Smart Pointer
+
+=======================================================================
+
+std::unique_ptr:
+
+i) Wie kann man ein std::unique_ptr Objekt in einem Programm bewegen ???
+
+ii) Muss ich ihn bewegen, um auf die Daten zugreifen zu können???
+
+=======================================================================
+
+Nebenbemerkung:
+
+Wie werden Objekte aus einem Unterprogramm rauskopiert ??????????
+
+Neue Technik:  Manchmal gar nicht ???????
+
+RVO:  Return Value Optimization
+
+      oder auch
+
+	  Copy Move Elision :  Weglassen / Auslassen
+
+
+=======================================================================
+
+std::unique_ptr: Ein Besitzer
+
+std::shared_ptr: Mehrere Besitzer
+
+Freigabe:
+
+Habe im Beispiel 3 std::shared_ptr: 
+
+==> Ref Count = 3.
+
+Alle 3 std::shared_ptr werden im Beispiel jetzt zerstört:
+
+3 => 2 => 1  => 0: ERST wenn der Ref Count = 0 ist, wird delete aufgerufen !!!
+
+=======================================================================
+
+Pro / Contra:
+
+Wäre dein erster Ansatz für einen Smart Pointer:
+
+std::unique_ptr oder std::shared_ptr ????
+
+I go for std::shared_ptr :)
+
+Pro: Sind im Handling einfacher // man kann sie kopieren.
+
+Contra: Sinnvollerweise sollte irgendwann der Ref Count wieder auf 0 gehen.
+
+   Je mehr std::shared_ptr Objekte / Besitzer vorhanden sind: Desto länger dauert es, bis 0 wieder erreicht wird.
+
+Contra: Harte Aussage: Der std::shared_ptr funktioniert nicht immer ????????????????????????????
+
+        Was ist gemeint: Das delete wird nicht immer / nie aufgerufen ?!?!?!?!?!
+
+Lösung: Gibt es.   std::weak_ptr
+
+2 Abschnitten vor:
+
+a) Technisch: Wie geht der std::weak_ptr
+
+b) Whyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy
+
+===========================================
+
+Was ist das Problem von std::shared_ptr ??????   Zyklen:
+
+Ein Objekt A kennt B - durch einen std::shared_ptr
+Ein Objekt B kennt A - durch einen std::shared_ptr
+
+===> Kreis: Zyklus
+
+Habe ich nicht :-)))))))))))))))
+
+Hmmm, Vorsicht: :)
+
+Beispiel:
+
+Observer - Pattern // Beobachter:
+
+Was ist das ..
+
+Kurz:
+
+i) Es gibt ein Objekt mit wichtigen Daten:  Wetter-Informationen, Aktien-Kurse Informationen, ........
+
+   Quelle // Zustands-Objekt
+
+ii) Es gibt Beobachter, die sich für solche Daten interessieren.
+
+    >>>>>>>>>>>> Ein / Die Beobachter kennen das Zustands-Objekt
+
+
+    Sondern: Wenn sich die Daten ändern.   ÄNDERUNGEN 
+
+	==> abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, abfragen, : Polling
+
+	 Nicht effektiv.
+
+
+	iii) Es gibt in der SW-Umsetzung die Möglichkeit, dass sich ein Beobachter am Zustands-Objekt anmeldet:
+
+	    register // attach // connect.........
+
+		Das bedeutet: Ein Zustands-Objekt verwaltet - intern: eine Liste ... - ein oder mehrere Beobachter
+
+		    >>>>>>>>>>>> Ein Zustands-Objekt kennt ein / mehrere Beobachter
+
+
+=======================================================
+
+std::shared_ptr und std::weak_ptr:
+
+Was ist die Moral ????????????????????????????????????
+
+Wann nimmst du welchen von beiden ????
+
+Beispiel:
+
+Observer-Pattern:
+
+a) Zustands-Objekt  ==> std::shared_ptr   // es gibt einen Besitzer
+
+b) Ein oder mehrere Beobachter: ==> ein oder mehrere std::shared_ptr // es gibt pro Beobachter einen Besitzer
+
+c) Ein Zustands-Objekt verwaltet ein oder mehrere Beobachter:
+
+   In einer Liste:
+
+   Völlig egal: std::vector // std::list ...
+
+   Hmmm: std::vector < ???????????  >
+
+i)   std::vector < std::shared_ptr >   :  Design:  Mein / das Zustands-Objekt besitzt seine Beobachter.
+
+                                           NIEMALS !!!!!!!!!!!!!!
+   oder 
+
+ii)   std::vector < std::weak_ptr >   : Design:  Mein / das Zustands-Objekt kennt Beobachter:
+
+                                             Zugriff muss mit lock() erfolgen: (std::shared_ptr ) : kurzfristiger Besitz.
+											                    Frage / Problem: Kann nullptr kommen.
+
+																a) Dann wird das ignoriert
+																b) Es sollte generell dieser std::weak_ptr aus der Liste gelöscht werden
+																c) Nebenfrage: Fehlt da ein release // detach // das Abmelden
+
+	Hier gibt es keinen Zyklus
+
+
+
+Tipp: 
+
+a) Unique_ptr: Zu Speziell .............. hmmm
+
+b) std::shared_ptr: Okay ... am Anfang: Ersten Besitzer // std::make_shared: Passt.
+
+   ABER: Bei jeder jetzt folgenden Kopie oder Wertzuweisung dieses shared_ptr:
+
+   Bitte überlegen: Kann das nicht ein std::weak_ptr sein ????????????????
+
+==================
+
+Gedanken - Übung:
+------------------
+
+Klasse Mutter:
+
+Hat einen Member "Child" vom Typ std::shared_ptr:
+
+Problem:
+
+a) Die Mutter "besitzt" das Kind:  SW Design
+
+
+
+Klasse Kind:
+
+Hat einen Member "Mother" vom Typ std::shared_ptr:
+
+Problem:
+
+a) Das Kind "besitzt" seine Mutter:  SW Design
+
+=====================================================================
+=====================================================================
+
+
+14 Uhr
+----
+

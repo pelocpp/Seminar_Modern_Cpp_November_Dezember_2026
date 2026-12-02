@@ -902,7 +902,7 @@ namespace Exercises_SmartPointers {
         class Mom {
         private:
             const std::string m_name;
-            std::weak_ptr<const Child> m_child;
+            std::weak_ptr<const Child> m_child;    // shared_ptr: 
 
         public:
             explicit Mom(std::string name) 
@@ -997,11 +997,11 @@ void test_exercises_smartpointer()
 {
     using namespace Exercises_SmartPointers;
 
-    Exercise_01::testExercise();
-    // Exercise_02::testExercise();   // crashes when executed
-    Exercise_03::testExercise();
-    Exercise_04::testExercise();
-    Exercise_05::testExercise();
+    //Exercise_01::testExercise();
+    //// Exercise_02::testExercise();   // crashes when executed
+    //Exercise_03::testExercise();
+    //Exercise_04::testExercise();
+    //Exercise_05::testExercise();
     Exercise_06::testExercise();
 }
 

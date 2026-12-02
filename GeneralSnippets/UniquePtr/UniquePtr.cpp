@@ -18,12 +18,33 @@ namespace {
 
     void unique_pointer_01()
     {
+        // std::unique_ptr<int> xxx = std::make_unique<int>(123);   // Adresse vom Heap: 0x0000018370b744 90
+        // std::unique_ptr<int> yyy = xxx;  // yyy soll eine Kopie von xxx sein: 
+      
+        // Die Adresse 0x0000018370b744 90 wird 1:1 kopiert und ist dann ZWEIMAl vorhanden: in xxx und yyy
+
+        // Was ist das Problem:
+
+        // Dann wird durch ZWEI Destruzktoren von std::unique_ptr ZWEIMAL 
+
+        // delete 0x0000018370b744 90;
+        // delete 0x0000018370b744 90;
+
+        // aufgerufen !!!
+
+        //   xxx = yyy;    // ERROR: Whyyyyyyyyyyyyyyyyy????
+
+        // Es soll nur EINE Variable geben, die den Zeiger hat
+        // Es soll nur einen BESITZER / OWNER geben.
+
+
+
         // create a unique_ptr to an int with value 123
-        std::unique_ptr<int> ptr1{ new int{ 123 } };
+       std::unique_ptr<int> ptr1{ new int{ 123 } };
         // or
         // std::unique_ptr<int> ptr1{ std::make_unique<int>(123) };
         // or
-        // auto ptr1{ std::make_unique<int>(123) };
+        //std::unique_ptr<int> ptr1 = std::make_unique<int>(123);
 
         // access value behind smart pointer
         int n = *ptr1;
@@ -65,17 +86,20 @@ namespace {
 
     std::unique_ptr<int> loadUniquePointer()
     {
-        std::unique_ptr<int> ptr{ std::make_unique<int>(100) };
-        return ptr;
+        std::unique_ptr<int> ptr0;
+
+        std::unique_ptr<int> ptr2{ std::make_unique<int>(100) };
+        return ptr2;    // Call by Value // by Copy: Hmmm: std::unique_ptr ist NICHT kopierbar ??!?!?
+                        // Dieses Problem hat sich in Luft aufgelöst wegen RVO: "Return Value Optimization"
     }
 
-    void storeUniquePointer(std::unique_ptr<int>& ptr)
+    void storeUniquePointer(const std::unique_ptr<int>& ptr)  // GOOD PRACTICE:  const &
     {
         std::println("*ptr:    {}", *ptr);
         (*ptr)++;
         std::println("*ptr:    {}", *ptr);
 
-        // take ownership right now:
+        // take ownership right now:   VERY BAD PRACTICE
         // std::unique_ptr<int> ptr2{ std::move(ptr) };
     }
 
@@ -151,9 +175,9 @@ namespace {
         auto ptr1 = std::make_unique<std::string>("123");
         auto ptr2 = std::make_unique<std::string>("456");
 
-        std::vector<std::unique_ptr<std::string>> vec;
+        std::vector<std::unique_ptr<std::string>> vec;    // vec ist der OWNER // Besitzer
 
-        vec.push_back(std::move(ptr1));
+        vec.push_back(std::move(ptr1));    // Sink Pattern
         vec.push_back(std::move(ptr2));
 
         // ===================================
@@ -169,10 +193,16 @@ namespace {
         // ===================================
 
         auto& sp = *vec[1];
+        // oder
+        std::string& sp2 = *vec[1];
 
         processDataCLike(&sp);         // C-Stylistics, using native address 
 
         processDataCppLike(sp);        // C++-Stylistics, using reference syntax
+
+        // explizite Freigabe
+        ptr.reset();
+        vec[1].reset();
     }
 
     // ===========================================================================

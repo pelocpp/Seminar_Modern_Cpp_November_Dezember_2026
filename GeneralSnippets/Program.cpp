@@ -23,6 +23,7 @@ extern void main_references_pointer();
 extern void main_parameter_passing();
 extern void main_dynamic_memory();
 extern void main_initialization();
+extern void rules();
 
 
 // Definition einer globalen Variablen
@@ -34,8 +35,8 @@ int main()
 {
     // std::println("globaleVariable: {}", globaleVariable);
 
-    //main_initialization();
-    //return 0;
+    //rules();
+    //return 123;
 
     std::println(MessageText);
 
@@ -93,7 +94,7 @@ int main()
         //main_metaprogramming_02(); 
         //main_modularized_standard_library();
         //main_modules_hello_world();
-        main_move_semantics();
+        //main_move_semantics();
         //main_optional();
         //main_perfect_forwarding();
         //main_placement_new();
@@ -127,7 +128,7 @@ int main()
         //main_type_erasure();
         //main_type_erasure_bookstore();
         //main_type_traits();
-        //main_unique_ptr();
+       // main_unique_ptr();
         //main_variadic_templates_introduction();
         //main_variadic_templates_working_on_every_argument();
         //main_variadic_templates_sum_of_sums();
@@ -135,9 +136,9 @@ int main()
         //main_variant();
         //main_virtual_base_class_destructor();
         //main_virtual_override_final();
-        //main_weak_pointer();
+        // main_weak_pointer();
 
-        //main_exercises();
+        main_exercises();
     }
     catch (const std::exception& ex) {
         std::println("Exception: {}", ex.what());
